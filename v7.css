@@ -470,3 +470,10 @@ main:has(.doc,.favp){background-color:#fcf3f4;background-image:var(--check);padd
 .dk{color:#fff}.dk .look li{color:#fff}
 .look img{object-position:50% 0}
 @media(max-width:639px){.ages a{border-radius:14px;font-size:15px}.ag .ages{padding:12px 10px;gap:6px}}
+/* نصوص الإطلالات أوضح */
+.look{background:rgba(58,3,10,.5)}
+.dk .look p{color:#fff;font-size:17px;line-height:30px;font-weight:500}
+.dk .look li{font-size:17px;line-height:28px;font-weight:600}
+.look .go{color:#ffc4cf;font-size:18px;font-weight:700}
+.look .go:hover{color:#fff}
+@media(min-width:1024px){.look h3{font-size:34px;line-height:50px}.dk .look p{font-size:20px;line-height:34px}.dk .look li{font-size:20px;line-height:32px}.look ul{margin:18px 0 12px;gap:14px}.look li i{width:34px;height:34px}.look .go{font-size:20px}}
