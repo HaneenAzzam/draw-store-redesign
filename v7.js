@@ -49,7 +49,7 @@ ${look('11-b',[3,1],'لافندر، والتفصيلة بالظهر','ورد م�
 
 <section class="sec box">${head('أقل من','180 ريال','#/shop?max=180')}<div class="grid four">${u.filter(p=>p.id!=='11-b').map(card).join('')}</div></section>
 
-<section class="band pale"><div class="box">${head('قبل ما','تطلبين')}<div class="serv"><a href="#/shipping">${ic('truck')}<h3>توصيل داخل السعودية</h3><p>التكلفة تظهر قبل تأكيد الطلب</p></a><a href="#/returns">${ic('swap')}<h3>استبدال 14 يوم</h3><p>واسترجاع خلال 7 أيام</p></a><a href="#/about">${ic('label')}<h3>صناعة تركية</h3><p>مختارة بحب في السعودية</p></a><a href="${WA}" target="_blank" rel="noopener">${ic('talk')}<h3>نساعدك بالواتساب</h3><p>بالمقاس أو أي سؤال</p></a></div></div></section>`;
+<section class="band pale"><div class="box">${head('قبل ما','تطلبين')}<div class="serv"><a href="#/shipping"><span class="md">${ic('doily','dl')}<b class="plaid"></b>${ic('s1','i4')}</span><h3>توصيل داخل السعودية</h3><p>التكلفة تظهر قبل تأكيد الطلب</p></a><a href="#/returns"><span class="md">${ic('doily','dl')}<b class="plaid"></b>${ic('s2','i4')}</span><h3>استبدال 14 يوم</h3><p>واسترجاع خلال 7 أيام</p></a><a href="#/about"><span class="md">${ic('doily','dl')}<b class="plaid"></b>${ic('s3','i4')}</span><h3>صناعة تركية</h3><p>مختارة بحب في السعودية</p></a><a href="${WA}" target="_blank" rel="noopener"><span class="md">${ic('doily','dl')}<b class="plaid"></b>${ic('s4','i4')}</span><h3>نساعدك بالواتساب</h3><p>بالمقاس أو أي سؤال</p></a></div></div></section>`;
 }
 
 let F={};

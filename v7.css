@@ -477,3 +477,20 @@ main:has(.doc,.favp){background-color:#fcf3f4;background-image:var(--check);padd
 .look .go{color:#ffc4cf;font-size:18px;font-weight:700}
 .look .go:hover{color:#fff}
 @media(min-width:1024px){.look h3{font-size:34px;line-height:50px}.dk .look p{font-size:20px;line-height:34px}.dk .look li{font-size:20px;line-height:32px}.look ul{margin:18px 0 12px;gap:14px}.look li i{width:34px;height:34px}.look .go{font-size:20px}}
+/* قبل ما تطلبين: أيقونة على قطعة قماش بإطار دانتيل */
+.serv{padding-top:44px;row-gap:60px}
+.serv>*{position:relative;border:0;border-radius:22px;padding:66px 14px 24px;text-align:center}
+.serv .md{position:absolute;top:-46px;left:50%;width:104px;height:104px;margin-left:-52px;display:grid;place-items:center;transition:transform .35s var(--ease)}
+.serv .md>*{grid-area:1/1}
+.serv .md .dl{width:104px;height:104px;margin:0;fill:var(--pink);stroke:none}
+.serv .md b{width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.serv .md .i4{width:44px;height:44px;margin:0;color:#fff;stroke-width:1.900;z-index:1}
+.serv h3{font-size:18px;line-height:28px;font-weight:700}
+.serv p{font-size:15px;line-height:25px;margin-top:4px}
+.serv a:hover .md{transform:translateY(-4px) rotate(8deg)}
+@media(min-width:1024px){.serv{padding-top:52px}.serv>*{padding:80px 20px 32px}
+ .serv .md{top:-56px;width:124px;height:124px;margin-left:-62px}.serv .md .dl{width:124px;height:124px}.serv .md b{width:90px;height:90px}.serv .md .i4{width:52px;height:52px}
+ .serv h3{font-size:20px;line-height:32px}.serv p{font-size:16px;line-height:26px}}
+.sh:has(+.serv){justify-content:center;text-align:center}
+.serv .md .i4{width:48px;height:48px}
+@media(min-width:1024px){.serv .md .i4{width:58px;height:58px}}
