@@ -617,3 +617,18 @@ h1,h2,h3{color:var(--ink)}
 .rv{min-width:0}.rv>a svg{width:20px;height:20px;flex:none}
 .faq .fp{display:none}
 @media(min-width:1024px){.faq .tx{position:static}.faq .fp{display:block;width:100%;height:388px;object-fit:cover;object-position:50% 12%;border-radius:22px;margin-top:28px}}
+/* ===== خطوط متجر مزنة: Baloo Bhaijaan 2 للعناوين والأسعار، وPlex للنصوص ===== */
+@font-face{font-family:Baloo;src:url(fonts/baloo-arabic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Baloo;src:url(fonts/baloo-latin.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+2000-200B,U+2010-206F,U+20AC}
+h1,h2,.look h3,.serv h3,.cols h3,.pr,.cost b,.mt b,.buy b,.types span b,.who b,.cf div,.ages a,.ag .ages a{font-family:Baloo,Plx,sans-serif}
+h1,h2,.sh h2,.mid h2,.ag .tx h2,.faq .tx h2{font-weight:800;line-height:1.25;letter-spacing:0}
+h2,.sh h2,.mid h2,.ag .tx h2,.faq .tx h2{font-size:clamp(30px,3.200vw,46px)}
+.hero h1{font-weight:800}
+.look h3{font-weight:700;font-size:clamp(26px,2.400vw,34px);line-height:1.3}
+.serv h3,.rv .who b,.types span b{font-weight:700}
+.types span b{font-size:24px}.types small{font-family:Plx,sans-serif}
+.card .pr{font-weight:700;font-size:20px}.mt b{font-weight:700;font-size:26px}.info .cost b{font-weight:700;font-size:28px}
+.ages a,.ag .ages a{font-weight:700}
+.rev+.band{margin-top:0;padding-bottom:0}
+@media(min-width:1024px){.hero h1{font-size:44px;line-height:1.3}}
+.hero .tx h1{margin-top:12px}
