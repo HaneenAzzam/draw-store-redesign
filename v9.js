@@ -2,8 +2,6 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const WA='https://wa.me/966539429060', MAIL='draw.k.co@gmail.com';
 /* المقاسات الجديدة حسب طلب العميل: عدّلي هالسطر فقط إذا تغيّرت */
-const SIZES=['2-3','4-5','6-7','8-9','10-11','12-13'];
-PRODUCTS.forEach(p=>{const a=parseInt(p.sizes[0]),b=+p.sizes.at(-1).split('-')[1];p.sizes=SIZES.filter(s=>{const [x,y]=s.split('-').map(Number);return y>=a&&x<b})});
 const P=PRODUCTS, by=id=>P.find(p=>p.id===id);
 const AGES=[...new Set(P.flatMap(p=>p.sizes))].sort((a,b)=>parseInt(a)-parseInt(b));
 const COLORS=[...new Set(P.map(p=>p.color))];
@@ -11,7 +9,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('draw9:'+k))??d
 let cart=store.get('cart',[]).filter(l=>by(l.id)), fav=store.get('fav',[]).filter(by);
 
 const ic=(n,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const img=(id,n,alt='',o={})=>{const [w,h]=by(id).imgs[n-1];return `<img src="img/${id}-${n}${o.s?'-s':''}.webp" ${o.s&&!o.only?`srcset="img/${id}-${n}-s.webp 480w, img/${id}-${n}.webp ${w}w" sizes="${o.sizes||'(min-width:1000px) 24vw, 46vw'}"`:''} width="${w}" height="${h}" alt="${alt}" ${o.eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`};
+const img=(id,n,alt='',o={})=>{const [w,h]=by(id).imgs[n-1];return `<img src="img9/${id}-${n}${o.s?'-s':''}.webp" ${o.s&&!o.only?`srcset="img9/${id}-${n}-s.webp 480w, img9/${id}-${n}.webp ${w}w" sizes="${o.sizes||'(min-width:1000px) 24vw, 46vw'}"`:''} width="${w}" height="${h}" alt="${alt}" ${o.eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`};
 const sar=n=>`<span>${n} ريال</span>`;
 const ag=s=>s.replace("-"," إلى ");
 const age=s=>`<span class="sp">${ag(s)}</span>`;
@@ -36,18 +34,18 @@ function look(id,n,t,d,li,alt){const p=by(id);return `<article class="look"><div
 function home(){
   const u=P.filter(p=>p.price<180), li=a=>`<ul>${a.map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul>`;
   return `<section class="hero">
-<a class="ph" href="#/p/13" aria-label="طقم روز كوتور">${img('13',1,'بنت بجاكيت وردي وفستان دانتيل أبيض',{eager:1})}</a>
-<a class="ph" href="#/p/12-b" aria-label="فستان لؤلؤة">${img('12-b',1,'بنت بفستان أبيض مزين بالورود')}</a>
-<a class="ph" href="#/p/b-06" aria-label="فستان ريد رويال">${img('b-06',1,'بنت بجاكيت أحمر وفستان كاروهات')}</a>
-<div class="tx"><i class="mark" aria-hidden="true"></i><h1>فساتين وأطقم بناتي بلمسة تركية</h1><p>للأعياد والمناسبات، من 139 ريال</p>${cta('تسوّقي التشكيلة','#/shop')}</div></section>
+<a class="ph" href="#/p/07" aria-label="طقم روز إليجانس">${img('07',2,'بنت بجاكيت أبيض وفستان دانتيل وردي',{eager:1})}</a>
+<a class="ph" href="#/p/12-b" aria-label="فستان لؤلؤة">${img('12-b',2,'بنت بفستان أبيض مزين بالورود')}</a>
+<a class="ph" href="#/p/b-06" aria-label="فستان ريد رويال">${img('b-06',2,'بنت بسترة حمراء وفستان كاروهات')}</a>
+<div class="tx"><i class="mark" aria-hidden="true"></i><h1>فساتين وأطقم بناتي بلمسة تركية</h1><p>للأعياد والمناسبات، من ${Math.min(...P.map(p=>p.price))} ريال</p>${cta('تسوّقي التشكيلة','#/shop')}</div></section>
 
-<section class="sec box">${head('مختارات','للمناسبات','#/shop')}<div class="grid best">${['13','12-b','01','12-a','07','b-06','10','11-b'].map(i=>card(by(i))).join('')}</div></section>
+<section class="sec box">${head('مختارات','للمناسبات','#/shop')}<div class="grid best">${['07','12-b','01','12-a','b-06','10','11-b','13'].map(i=>card(by(i))).join('')}</div></section>
 
-<section class="sec box">${head('تسوّقي','حسب النوع')}<div class="types"><a href="#/shop?type=dress">${img('12-b',3,'')}<span class="candy"><b>فساتين<small>${cntOf('dress')}</small></b><i>${ic('go')}</i></span></a><a href="#/shop?type=set">${img('07',2,'')}<span class="plaid"><b>أطقم<small>${cntOf('set')}</small></b><i>${ic('go')}</i></span></a></div></section>
+<section class="sec box">${head('تسوّقي','حسب النوع')}<div class="types"><a href="#/shop?type=dress">${img('12-b',1,'')}<span class="candy"><b>فساتين<small>${cntOf('dress')}</small></b><i>${ic('go')}</i></span></a><a href="#/shop?type=set">${img('07',1,'')}<span class="plaid"><b>أطقم<small>${cntOf('set')}</small></b><i>${ic('go')}</i></span></a></div></section>
 
 <section class="band pale looks-b"><div class="box"><div class="mid"><h2>من الجاكيت <em>إلى الحقيبة</em></h2></div><div class="looks">
-${look('b-06',[2],'إطلالة العيد بالأحمر','جاكيت وفستان كاروهات وحقيبة، كلها بنفس الروح.',['جاكيت أحمر بأطراف ريش','فستان كاروهات بدانتيل أبيض','حقيبة حمراء بسلسلة فضية'],'بنت بطقم ريد رويال الأحمر')}
-${look('11-b',[3,2],'لافندر، والتفصيلة بالظهر','ورد مطرّز على ظهر الفستان، يبان كل ما لفّت.',['ورد مطرّز على الظهر','ياقة بفصوص لامعة','قصة واسعة بطيات'],'فستان لافندر من الخلف بتطريز ورد')}</div><div class="mid">${cta('شوفي كل القطع','#/shop')}</div></div></section>
+${look('b-06',[3],'إطلالة العيد بالأحمر','سترة حمراء وفستان كاروهات، ومعهم البروش.',['سترة أطراف أكمامها من الريش','فستان كاروهات بحاشية دانتيل','ياقة أنيقة وبروش مرفق'],'بنت بطقم ريد رويال الأحمر')}
+${look('11-b',[1,2],'لافندر، والتفصيلة بالظهر','ورد مطرّز على ظهر الفستان، يبان كل ما لفّت.',['ورد مطرّز على الظهر','ياقة بفصوص لامعة','قصة واسعة بطيات'],'فستان لافندر من الخلف بتطريز ورد')}</div><div class="mid">${cta('شوفي كل القطع','#/shop')}</div></div></section>
 
 <section class="sec box">${head('أقل من','180 ريال','#/shop?max=180')}<div class="grid four">${u.filter(p=>p.id!=='11-b').map(card).join('')}</div></section>
 
@@ -63,7 +61,7 @@ const REV=[['غادة سالم','02','nora','الكاروهات مرتبة وا�
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l2.900 5.900 6.500.950-4.700 4.580 1.110 6.470L12 17.450 6.190 20.500l1.110-6.470L2.600 9.450l6.500-.950z"/></svg>';
 const reviews=()=>`<section class="rev"><div class="box">${head('آراء','عميلاتنا')}<p class="smp">آراء نموذجية للعرض، تُستبدل بآراء العميلات الحقيقية.</p><div class="rvs">${REV.map(([n,id,v,t])=>`<figure class="rv"><figcaption class="who"><img src="img/av-${v}.webp" width="240" height="240" alt="" loading="lazy"><span><b>${n}</b><span class="st" role="img" aria-label="5 من 5">${star.repeat(5)}</span></span></figcaption><blockquote>${t}</blockquote><a href="#/p/${id}">${by(id).name}${ic('go')}</a></figure>`).join('')}</div></div></section>`;
 const FAQ=[['كيف أختار المقاس المناسب؟','كل قطعنا مرقّمة بعمر البنت بالسنوات. إذا كنتِ محتارة بين مقاسين، أرسلي لنا عمرها وطولها بالواتساب ونقول لك الأنسب.'],['كم تكلفة التوصيل؟','نوصّل داخل السعودية، وتكلفة التوصيل لعنوانك تظهر في صفحة الدفع قبل تأكيد الطلب.'],['كيف أعرف وين وصل طلبي؟','توصلك رسالة برقم التتبع أول ما تطلع الشحنة.'],['أقدر أستبدل أو أرجّع؟','نعم. الاستبدال خلال 14 يوم من الاستلام حسب توفر المنتج، والاسترجاع خلال 7 أيام. لازم تكون القطعة بحالتها الأصلية مع البطاقات والتغليف.'],['مين يدفع شحن الإرجاع؟','علينا إذا كان في القطعة عيب أو وصلتك غير المطلوبة، وعليك إذا كان السبب تغيير الرغبة أو المقاس.'],['متى يرجع لي المبلغ؟','خلال 7 إلى 14 يوم عمل بعد استلام القطعة وفحصها، على نفس وسيلة الدفع.']];
-const faq=()=>`<section class="sec box faq"><div class="tx"><h2>الأسئلة <em>الشائعة</em></h2><p>ما لقيتي جواب سؤالك؟ راسلينا ونرد عليك.</p><a class="btn dark" target="_blank" rel="noopener" href="${wa('السلام عليكم، عندي سؤال: ')}">اسألينا بالواتساب</a><img class="fp" src="img/03-2.webp" alt="بنت بفستان كاروهات وياقة بفيونكة" loading="lazy"></div><div class="acc">${FAQ.map(([q,a],i)=>`<details name="faq"${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
+const faq=()=>`<section class="sec box faq"><div class="tx"><h2>الأسئلة <em>الشائعة</em></h2><p>ما لقيتي جواب سؤالك؟ راسلينا ونرد عليك.</p><a class="btn dark" target="_blank" rel="noopener" href="${wa('السلام عليكم، عندي سؤال: ')}">اسألينا بالواتساب</a><img class="fp" src="img9/03-1.webp" alt="بنت بفستان كاروهات وياقة بفيونكة" loading="lazy"></div><div class="acc">${FAQ.map(([q,a],i)=>`<details name="faq"${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
 
 let F={};
 const readF=q=>({type:q.get('type')||'',age:q.get('age')||'',color:q.get('color')||'',max:q.get('max')||'',sort:q.get('sort')||''});
@@ -99,7 +97,8 @@ function product(id){
 <div class="stack"><button class="btn dark full" data-add>أضيفي للسلة</button><button class="btn line full" data-favt="${id}">${fav.includes(id)?'محفوظة بالمفضلة':'احفظيها بالمفضلة'}</button></div>
 <ul class="prom"><li>${ic('truck')}توصيل داخل السعودية، والتكلفة تظهر قبل تأكيد الطلب.</li><li>${ic('swap')}استبدال خلال 14 يوم، واسترجاع خلال 7 أيام من الاستلام.</li></ul>
 <div class="acc"><details open><summary>الوصف</summary><div class="bd">${p.desc}</div></details>
-<details><summary>التفاصيل</summary><div class="bd"><ul>${p.details.map(d=>{const i=d.indexOf(':');return i>0?`<li><b>${d.slice(0,i)}</b><span>${d.slice(i+1)}</span></li>`:`<li><span>${d}</span></li>`}).join('')}</ul></div></details>
+<details><summary>التفاصيل</summary><div class="bd"><ul>${p.details.map(d=>{const i=d.indexOf(':');return i>0?`<li><b>${d.slice(0,i)}</b><span>${d.slice(i+1)}</span></li>`:`<li><span>${d}</span></li>`}).join('')}<li><b>رقم الموديل</b><span class="en">${p.code}</span></li></ul></div></details>
+<details><summary>العناية بالقطعة</summary><div class="bd">${p.care}</div></details>
 <details><summary>عندك سؤال عن القطعة؟</summary><div class="bd"><p>راسلينا بالواتساب ونجاوبك على المقاس أو القماش.</p><p><a class="btn line" style="margin-top:12px" target="_blank" rel="noopener" href="${wa('السلام عليكم، عندي سؤال عن '+p.name)}">اسألي عن ${p.name}</a></p></div></details></div></div></div></div>
 <section class="sec box">${head('قطع ممكن','تعجبك','#/shop?type='+p.type)}<div class="grid four">${rel.map(card).join('')}</div></section>
 <div class="buy"><b>${sar(p.price)}</b><button class="btn dark" data-add>أضيفي للسلة</button></div>`;
