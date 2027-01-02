@@ -53,8 +53,19 @@ ${look('11-b',[3,2],'لافندر، والتفصيلة بالظهر','ورد م�
 
 <section class="sec box">${head('أقل من','180 ريال','#/shop?max=180')}<div class="grid four">${u.filter(p=>p.id!=='11-b').map(card).join('')}</div></section>
 
-<section class="band pale"><div class="box">${head('قبل ما','تطلبين')}<div class="serv"><a href="#/shipping"><span class="md"><b></b>${ic('s1','i4')}</span><h3>توصيل داخل السعودية</h3><p>التكلفة تظهر قبل تأكيد الطلب</p></a><a href="#/returns"><span class="md"><b></b>${ic('s2','i4')}</span><h3>استبدال 14 يوم</h3><p>واسترجاع خلال 7 أيام</p></a><a href="#/about"><span class="md"><b></b>${ic('s3','i4')}</span><h3>صناعة تركية</h3><p>مختارة بحب في السعودية</p></a><a href="${WA}" target="_blank" rel="noopener"><span class="md"><b></b>${ic('s4','i4')}</span><h3>نساعدك بالواتساب</h3><p>بالمقاس أو أي سؤال</p></a></div></div></section>`;
+${reviews()}
+
+<section class="band pale"><div class="box">${head('قبل ما','تطلبين')}<div class="serv"><a href="#/shipping"><span class="md"><b></b>${ic('s1','i4')}</span><h3>توصيل داخل السعودية</h3><p>التكلفة تظهر قبل تأكيد الطلب</p></a><a href="#/returns"><span class="md"><b></b>${ic('s2','i4')}</span><h3>استبدال 14 يوم</h3><p>واسترجاع خلال 7 أيام</p></a><a href="#/about"><span class="md"><b></b>${ic('s3','i4')}</span><h3>صناعة تركية</h3><p>مختارة بحب في السعودية</p></a><a href="${WA}" target="_blank" rel="noopener"><span class="md"><b></b>${ic('s4','i4')}</span><h3>نساعدك بالواتساب</h3><p>بالمقاس أو أي سؤال</p></a></div></div></section>
+
+${faq()}`;
 }
+
+/* نصوص نموذجية للعرض: تُستبدل بآراء حقيقية وصور بموافقة أصحابها قبل الإطلاق */
+const REV=[['أم ليان','02','الكاروهات مرتبة والحقيبة بنفس القماش، فما احتجت أدوّر على إكسسوار. بنتي لبسته وما رضت تنزله.'],['أم جود','08','احترت بين مقاسين، أرسلت الطول بالواتساب وطلع المقاس مضبوط عليها من أول مرة.'],['أم ريما','01','الجاكيت والفستان ينلبسون مع بعض أو كل واحد لحاله. طلع لنا منه أكثر من إطلالة.']];
+const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.600l2.900 5.900 6.500.950-4.700 4.580 1.110 6.470L12 17.450 6.190 20.500l1.110-6.470L2.600 9.450l6.500-.950z"/></svg>';
+const reviews=()=>`<section class="rev"><div class="box">${head('آراء','عميلاتنا')}<p class="smp">آراء نموذجية للعرض، تُستبدل بآراء العميلات الحقيقية.</p><div class="rvs">${REV.map(([n,id,t],i)=>`<figure class="rv"><figcaption class="who"><img src="img/av-${i+1}.webp" width="240" height="240" alt="" loading="lazy"><span><b>${n}</b><span class="st" role="img" aria-label="5 من 5">${star.repeat(5)}</span></span></figcaption><blockquote>${t}</blockquote><a href="#/p/${id}">${by(id).name}${ic('go')}</a></figure>`).join('')}</div></div></section>`;
+const FAQ=[['كيف أختار المقاس المناسب؟','كل قطعنا مرقّمة بعمر البنت بالسنوات. إذا كنتِ محتارة بين مقاسين، أرسلي لنا عمرها وطولها بالواتساب ونقول لك الأنسب.'],['كم تكلفة التوصيل؟','نوصّل داخل السعودية، وتكلفة التوصيل لعنوانك تظهر في صفحة الدفع قبل تأكيد الطلب.'],['كيف أعرف وين وصل طلبي؟','توصلك رسالة برقم التتبع أول ما تطلع الشحنة.'],['أقدر أستبدل أو أرجّع؟','نعم. الاستبدال خلال 14 يوم من الاستلام حسب توفر المنتج، والاسترجاع خلال 7 أيام. لازم تكون القطعة بحالتها الأصلية مع البطاقات والتغليف.'],['مين يدفع شحن الإرجاع؟','علينا إذا كان في القطعة عيب أو وصلتك غير المطلوبة، وعليك إذا كان السبب تغيير الرغبة أو المقاس.'],['متى يرجع لي المبلغ؟','خلال 7 إلى 14 يوم عمل بعد استلام القطعة وفحصها، على نفس وسيلة الدفع.']];
+const faq=()=>`<section class="sec box faq"><div class="tx"><h2>الأسئلة <em>الشائعة</em></h2><p>ما لقيتي جواب سؤالك؟ راسلينا ونرد عليك.</p><a class="btn dark" target="_blank" rel="noopener" href="${wa('السلام عليكم، عندي سؤال: ')}">اسألينا بالواتساب</a><img class="fp" src="img/03-2.webp" alt="بنت بفستان كاروهات وياقة بفيونكة" loading="lazy"></div><div class="acc">${FAQ.map(([q,a],i)=>`<details name="faq"${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>`;
 
 let F={};
 const readF=q=>({type:q.get('type')||'',age:q.get('age')||'',color:q.get('color')||'',max:q.get('max')||'',sort:q.get('sort')||''});
