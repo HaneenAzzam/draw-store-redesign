@@ -24,6 +24,8 @@ const cta=(t,h)=>`<a class="cta" href="${h}"${h[0]!=='#'?' target="_blank" rel="
 const head=(a,b,h)=>`<div class="sh"><h2>${a} <em>${b}</em></h2>${h?cta('عرض الكل',h):''}</div>`;
 const cntOf=t=>{const n=P.filter(p=>p.type===t).length;return n>10?n+' قطعة':n+' قطع'};
 const NAV=[['كل القطع','#/shop'],['فساتين','#/shop?type=dress'],['أطقم','#/shop?type=set'],['حسب العمر','#/ages'],['أقل من 180 ريال','#/shop?max=180','sale']];
+const SOC=[['إنستقرام','https://www.instagram.com/draw.k.c/','insta'],['تيك توك','https://www.tiktok.com/@draw.k.c','tiktok']];
+const soc=()=>`<div class="soc">${SOC.map(([t,h,i])=>`<a href="${h}" target="_blank" rel="noopener" aria-label="${t} DRAW">${ic(i)}<span>${t}</span></a>`).join('')}</div>`;
 const HELP=[['دليل المقاسات','#/ages'],['الشحن والتوصيل','#/shipping'],['الاستبدال والاسترجاع','#/returns'],['تتبع الطلب','https://draw.uqail.com/track'],['تواصل معنا','#/contact']];
 const link=([t,h,c])=>`<a href="${h}" ${c?`class="${c}"`:''} ${h[0]!=='#'?'target="_blank" rel="noopener"':''}>${t}</a>`;
 
@@ -109,7 +111,7 @@ const DOC={
  ages:()=>`<h1>المقاسات حسب العمر</h1><p>كل قطعنا مرقّمة بعمر البنت بالسنوات. اختاري العمر وشوفي القطع المتوفرة بمقاسه.</p><div style="margin:22px 0">${agesBlock()}</div><h2>محتارة بين مقاسين؟</h2><p>أرسلي لنا عمر بنتك وطولها واسم القطعة، ونقول لك المقاس الأنسب.</p><a class="btn dark" target="_blank" rel="noopener" href="${wa('السلام عليكم، أحتاج مساعدة باختيار المقاس. عمر بنتي: ، طولها: ، القطعة: ')}">اسألينا بالواتساب</a>`,
  shipping:()=>`<h1>الشحن والتوصيل</h1><ul><li>نوصّل داخل المملكة العربية السعودية.</li><li>تكلفة التوصيل لعنوانك تظهر في صفحة الدفع قبل تأكيد الطلب.</li><li>توصلك رسالة برقم التتبع أول ما تطلع الشحنة.</li><li>إذا وصل الطلب ناقص أو متضرر، تواصلي معنا خلال يومين من الاستلام.</li></ul><a class="btn line" target="_blank" rel="noopener" href="https://draw.uqail.com/track">تتبّعي طلبك</a>`,
  returns:()=>`<h1>الاستبدال والاسترجاع</h1><h2>المدة</h2><p>الاستبدال خلال 14 يوم من الاستلام حسب توفر المنتج، والاسترجاع خلال 7 أيام.</p><h2>الشروط</h2><ul><li>القطعة بحالتها الأصلية بدون استخدام أو غسل أو تعديل.</li><li>البطاقات والتغليف الأصلي موجودين.</li><li>رقم الطلب مرفق مع طلبك.</li></ul><h2>تكلفة الشحن</h2><p>على العميلة إذا كان السبب تغيير الرغبة أو المقاس، وعلينا إذا كان في القطعة عيب أو وصلت غير المطلوبة.</p><h2>رجوع المبلغ</h2><p>على نفس وسيلة الدفع خلال 7 إلى 14 يوم عمل بعد استلام القطعة وفحصها.</p><a class="btn dark" target="_blank" rel="noopener" href="${wa('السلام عليكم، أرغب باستبدال أو استرجاع طلب رقم: ')}">ابدئي الطلب بالواتساب</a>`,
- contact:()=>`<h1>تواصل معنا</h1><p>عندك سؤال عن قطعة أو مقاس أو طلب؟ راسلينا.</p><ul style="margin-top:14px"><li>واتساب: <a class="en" href="${WA}" target="_blank" rel="noopener">+966 53 942 9060</a></li><li>البريد: <a class="en" href="mailto:${MAIL}">${MAIL}</a></li></ul><a class="btn dark" href="${WA}" target="_blank" rel="noopener">افتحي الواتساب</a>`,
+ contact:()=>`<h1>تواصل معنا</h1><p>عندك سؤال عن قطعة أو مقاس أو طلب؟ راسلينا.</p><ul style="margin-top:14px"><li>واتساب: <a class="en" href="${WA}" target="_blank" rel="noopener">+966 53 942 9060</a></li><li>البريد: <a class="en" href="mailto:${MAIL}">${MAIL}</a></li>${SOC.map(([t,h])=>`<li>${t}: <a class="en" href="${h}" target="_blank" rel="noopener">draw.k.c</a></li>`).join('')}</ul><a class="btn dark" href="${WA}" target="_blank" rel="noopener">افتحي الواتساب</a>`,
  about:()=>`<h1>من نحن</h1><p>متجر سعودي للأزياء البناتية الراقية، يجمع بين أناقة التصاميم التركية وجودة الخامات وجمال التفاصيل.</p><p>صُنع في تركيا، واختير بحب في السعودية.</p><a class="btn line" href="#/shop">شوفي التشكيلة</a>`};
 
 /* ---------- التوجيه ---------- */
@@ -135,7 +137,7 @@ function gallery(){
 const open=id=>{render[id]?.();const d=$('#'+id);if(!d.open)d.showModal();if(id==='search')$('input',d).focus()};
 const dh=t=>`<div class="dh"><h2>${t}</h2><button class="ib" data-close aria-label="إغلاق">${ic('x')}</button></div>`;
 const render={
- menu(){$('#menu').innerHTML=dh('القائمة')+`<div class="db"><nav class="mn" aria-label="الأقسام">${NAV.map(link).join('')}</nav><nav class="mn sm" aria-label="المساعدة">${HELP.slice(1).map(link).join('')}${link(['من نحن','#/about'])}</nav></div>`},
+ menu(){$('#menu').innerHTML=dh('القائمة')+`<div class="db"><nav class="mn" aria-label="الأقسام">${NAV.map(link).join('')}</nav><nav class="mn sm" aria-label="المساعدة">${HELP.slice(1).map(link).join('')}${link(['من نحن','#/about'])}</nav>${soc()}</div>`},
  filters(){$('#filters').innerHTML=dh('التصفية')+`<div class="db">${filters('d')}</div><div class="cf"><button class="btn dark full" data-close>اعرضي ${list().length} من القطع</button></div>`},
  search(){$('#search').innerHTML=dh('بحث')+`<div class="db"><label class="sb">${ic('search')}<input type="search" placeholder="فستان، طقم، لون، عمر" aria-label="ابحثي عن قطعة" autocomplete="off"></label><div class="sr" id="sr"></div></div>`;results('')},
  cart(){
@@ -183,7 +185,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.id==='sort')goF({so
 document.addEventListener('input',e=>{if(e.target.closest('#search'))results(e.target.value)});
 
 $('#nav').innerHTML=NAV.map(link).join('');
-$('#foot').innerHTML=`<div class="box"><div class="cols"><div class="ab"><i class="mark"></i><p>متجر سعودي للأزياء البناتية، يجمع بين أناقة التصاميم التركية وجودة الخامات وجمال التفاصيل.</p></div>
+$('#foot').innerHTML=`<div class="box"><div class="cols"><div class="ab"><i class="mark"></i><p>متجر سعودي للأزياء البناتية، يجمع بين أناقة التصاميم التركية وجودة الخامات وجمال التفاصيل.</p>${soc()}</div>
 <div><h3>تسوّقي</h3><ul>${NAV.map(n=>`<li>${link(n.slice(0,2))}</li>`).join('')}</ul></div><div><h3>مساعدة</h3><ul>${HELP.slice(1,4).map(n=>`<li>${link(n)}</li>`).join('')}<li>${link(['من نحن','#/about'])}</li></ul></div>
 <div><h3>تواصل معنا</h3><ul><li><a class="en" href="${WA}" target="_blank" rel="noopener">+966 53 942 9060</a></li><li><a class="en" href="mailto:${MAIL}">${MAIL}</a></li><li><span>رابغ، السعودية</span></li></ul></div></div><div class="legal">جميع الحقوق محفوظة، <span class="en">DRAW 2027</span></div></div>`;
 addEventListener('hashchange',route);count();route();
