@@ -9,7 +9,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('draw9:'+k))??d
 let cart=store.get('cart',[]).filter(l=>by(l.id)), fav=store.get('fav',[]).filter(by);
 
 const ic=(n,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const img=(id,n,alt='',o={})=>{const [w,h]=by(id).imgs[n-1];return `<img src="img9/${id}-${n}${o.s?'-s':''}.webp" ${o.s&&!o.only?`srcset="img9/${id}-${n}-s.webp 480w, img9/${id}-${n}.webp ${w}w" sizes="${o.sizes||'(min-width:1000px) 24vw, 46vw'}"`:''} width="${w}" height="${h}" alt="${alt}" ${o.eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`};
+const img=(id,n,alt='',o={})=>{const [w,h]=by(id).imgs[n-1];return `<img src="img9/${id}-${n}${o.s?'-s':''}.webp?2" ${o.s&&!o.only?`srcset="img9/${id}-${n}-s.webp?2 480w, img9/${id}-${n}.webp?2 ${w}w" sizes="${o.sizes||'(min-width:1000px) 24vw, 46vw'}"`:''} width="${w}" height="${h}" alt="${alt}" ${o.eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`};
 const sar=n=>`<span>${n} ريال</span>`;
 const ag=s=>s.replace("-"," إلى ");
 const age=s=>`<span class="sp">${ag(s)}</span>`;
@@ -39,7 +39,7 @@ function home(){
 <a class="ph" href="#/p/b-06" aria-label="فستان ريد رويال">${img('b-06',2,'بنت بسترة حمراء وفستان كاروهات')}</a>
 <div class="tx"><i class="mark" aria-hidden="true"></i><h1>فساتين وأطقم بناتي بلمسة تركية</h1><p>للأعياد والمناسبات، من ${Math.min(...P.map(p=>p.price))} ريال</p>${cta('تسوّقي التشكيلة','#/shop')}</div></section>
 
-<section class="sec box">${head('مختارات','للمناسبات','#/shop')}<div class="grid best">${['07','12-b','01','12-a','b-06','10','11-b','13'].map(i=>card(by(i))).join('')}</div></section>
+<section class="sec box">${head('مختارات','للمناسبات','#/shop')}<div class="grid best">${['13','12-b','01','12-a','07','b-06','10','11-b'].map(i=>card(by(i))).join('')}</div></section>
 
 <section class="sec box">${head('تسوّقي','حسب النوع')}<div class="types"><a href="#/shop?type=dress">${img('12-b',1,'')}<span class="candy"><b>فساتين<small>${cntOf('dress')}</small></b><i>${ic('go')}</i></span></a><a href="#/shop?type=set">${img('07',1,'')}<span class="plaid"><b>أطقم<small>${cntOf('set')}</small></b><i>${ic('go')}</i></span></a></div></section>
 
