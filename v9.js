@@ -45,8 +45,6 @@ function home(){
 
 <section class="sec box">${head('تسوّقي','حسب النوع')}<div class="types"><a href="#/shop?type=dress">${img('12-b',3,'')}<span class="candy"><b>فساتين<small>${cntOf('dress')}</small></b><i>${ic('go')}</i></span></a><a href="#/shop?type=set">${img('07',2,'')}<span class="plaid"><b>أطقم<small>${cntOf('set')}</small></b><i>${ic('go')}</i></span></a></div></section>
 
-<section class="sec box"><div class="panel ag candy"><div class="tx"><h2>تسوّقي <em>حسب العمر</em></h2><p>اختاري عمر بنتك بالسنوات، ونعرض لك القطع المتوفرة بمقاسها.</p></div>${agesBlock()}<div class="gs" aria-hidden="true">${["b-06-3","12-a-2","12-b-3","11-b-3"].map(x=>`<img src="img/cut-${x}.webp" alt="" loading="lazy">`).join("")}</div></div></section>
-
 <section class="band pale looks-b"><div class="box"><div class="mid"><h2>من الجاكيت <em>إلى الحقيبة</em></h2></div><div class="looks">
 ${look('b-06',[2],'إطلالة العيد بالأحمر','جاكيت وفستان كاروهات وحقيبة، كلها بنفس الروح.',['جاكيت أحمر بأطراف ريش','فستان كاروهات بدانتيل أبيض','حقيبة حمراء بسلسلة فضية'],'بنت بطقم ريد رويال الأحمر')}
 ${look('11-b',[3,2],'لافندر، والتفصيلة بالظهر','ورد مطرّز على ظهر الفستان، يبان كل ما لفّت.',['ورد مطرّز على الظهر','ياقة بفصوص لامعة','قصة واسعة بطيات'],'فستان لافندر من الخلف بتطريز ورد')}</div><div class="mid">${cta('شوفي كل القطع','#/shop')}</div></div></section>
