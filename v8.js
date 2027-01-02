@@ -13,7 +13,8 @@ let cart=store.get('cart',[]).filter(l=>by(l.id)), fav=store.get('fav',[]).filte
 const ic=(n,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const img=(id,n,alt='',o={})=>{const [w,h]=by(id).imgs[n-1];return `<img src="img/${id}-${n}${o.s?'-s':''}.webp" ${o.s&&!o.only?`srcset="img/${id}-${n}-s.webp 480w, img/${id}-${n}.webp ${w}w" sizes="${o.sizes||'(min-width:1000px) 24vw, 46vw'}"`:''} width="${w}" height="${h}" alt="${alt}" ${o.eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`};
 const sar=n=>`<span>${n} ريال</span>`;
-const age=s=>`<span class="en">${s}</span>`;
+const ag=s=>s.replace("-"," إلى ");
+const age=s=>`<span class="sp">${ag(s)}</span>`;
 const range=p=>`من ${p.sizes[0].split('-')[0]} إلى ${p.sizes.at(-1).split('-')[1]} سنة`;
 const wa=t=>`${WA}?text=${encodeURIComponent(t)}`;
 const favBtn=p=>`<button class="fav" data-fav="${p.id}" aria-pressed="${fav.includes(p.id)}" aria-label="أضيفي ${p.name} للمفضلة">${ic('heart')}</button>`;
@@ -29,7 +30,7 @@ const HELP=[['دليل المقاسات','#/ages'],['الشحن والتوصيل
 const link=([t,h,c])=>`<a href="${h}" ${c?`class="${c}"`:''} ${h[0]!=='#'?'target="_blank" rel="noopener"':''}>${t}</a>`;
 
 /* ---------- الصفحات ---------- */
-const agesBlock=()=>`<div class="ages">${AGES.map(a=>`<a href="#/shop?age=${a}" aria-label="عمر ${a} سنوات">${age(a)}</a>`).join('')}</div>`;
+const agesBlock=()=>`<div class="ages">${AGES.map(a=>`<a href="#/shop?age=${a}" aria-label="عمر ${ag(a)} سنوات">${age(a)}</a>`).join('')}</div>`;
 function look(id,n,t,d,li,alt){const p=by(id);return `<article class="look"><div class="pi ${n.length>1?'d2':''}">${n.map((x,i)=>img(id,x,i?'':alt)).join('')}</div>
 <div class="tx"><h3>${t}</h3><p>${d}</p><div class="mt"><b>${p.price} ريال</b><span>${range(p)}</span></div><ul>${li.map(x=>`<li><i>${ic('check')}</i>${x}</li>`).join('')}</ul><a class="go" href="#/p/${id}">شوفي ${p.name} ${ic('go')}</a></div></article>`}
 function home(){
@@ -74,7 +75,7 @@ function shop(q){
 ${on.length?`<div class="chips">${on.map(k=>`<button data-clear="${k}" aria-label="إزالة ${F[k]}">${lab(k,F[k])}${ic('x')}</button>`).join('')}</div>`:''}
 ${a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<div class="empty">${ic('dress')}<p>ما لقينا قطعة بهالاختيارات. جرّبي عمر أو لون ثاني.</p><a class="btn line" href="#/shop">شوفي كل القطع</a></div>`}</div></div></div>`;
 }
-const sizes=(p,sel)=>`<div class="sz" role="radiogroup" aria-label="المقاس بالعمر">${p.sizes.map((s,i)=>`<button role="radio" aria-checked="${s===sel}" tabindex="${sel?(s===sel?0:-1):(i?-1:0)}" data-size="${s}" aria-label="${s} سنوات">${age(s)}</button>`).join('')}</div><div class="err" role="alert"></div>`;
+const sizes=(p,sel)=>`<div class="sz" role="radiogroup" aria-label="المقاس بالعمر">${p.sizes.map((s,i)=>`<button role="radio" aria-checked="${s===sel}" tabindex="${sel?(s===sel?0:-1):(i?-1:0)}" data-size="${s}" aria-label="${ag(s)} سنوات">${age(s)}</button>`).join('')}</div><div class="err" role="alert"></div>`;
 let cur=null, pick='';
 function product(id){
   const p=by(id); if(!p)return miss();

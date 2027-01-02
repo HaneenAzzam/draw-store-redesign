@@ -540,3 +540,6 @@ h1,h2,h3{color:var(--ink)}
   .serv .md{width:100px;height:100px;margin-left:-50px;top:-50px}.serv .md b{width:100px;height:100px}.serv>*{padding-top:70px}
 }
 .cta i{background:var(--rose)}
+.sp{white-space:nowrap}
+.ages a,.ag .ages a{font-size:17px}.sz button,.fg .sp{font-size:15px}
+@media(min-width:1024px){.ages a,.ag .ages a{width:108px;height:108px;font-size:20px}}
